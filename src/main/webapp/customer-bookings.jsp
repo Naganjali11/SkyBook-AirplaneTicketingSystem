@@ -23,9 +23,11 @@
             background-size: cover;
         }
         .card-wrapper {
-            width: 90%;
-            max-width: 1000px;
-        }
+    width: 95%;        /* occupy more of the screen */
+    max-width: 1200px; /* allow a bigger card on large screens */
+}
+
+
         .card {
             border-radius: 12px;
             box-shadow: 0 0 25px rgba(0,0,0,0.4);
@@ -49,7 +51,10 @@
             <div class="card-body text-center">
                 <h3 class="mb-4">No bookings found</h3>
                 <p class="mb-4">Book a Flight now!!!!</p>
-                <a href="customer-dashboard.jsp" class="btn btn-outline-light">Back to Dashboard</a>
+                <!-- green back button -->
+                <a href="customer-dashboard.jsp" class="btn btn-success">
+                    Back to Dashboard
+                </a>
             </div>
         </div>
     </div>
@@ -91,7 +96,10 @@
                     </tbody>
                 </table>
 
-                <a href="customer-dashboard.jsp" class="btn btn-primary">Back</a>
+                <!-- green back button -->
+                <a href="customer-dashboard.jsp" class="btn btn-success">
+                    Back
+                </a>
             </div>
         </div>
     </div>

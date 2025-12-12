@@ -13,15 +13,15 @@ import java.io.IOException;
 @WebServlet("/update-booking")
 public class UpdateBookingServlet extends HttpServlet {
 
-    private BookingDAO bookingDAO = new BookingDAO();
+    private final BookingDAO bookingDAO = new BookingDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
         String idParam = request.getParameter("id");
-        if (idParam == null) {
-            response.sendRedirect("admin");
+        if (idParam == null || idParam.isBlank()) {
+            response.sendRedirect("admin");   // no id → back to admin list
             return;
         }
 
@@ -29,7 +29,7 @@ public class UpdateBookingServlet extends HttpServlet {
         Booking booking = bookingDAO.getBookingById(id);
 
         if (booking == null) {
-            response.sendRedirect("admin");
+            response.sendRedirect("admin");   // unknown id → back to admin list
             return;
         }
 
@@ -42,11 +42,11 @@ public class UpdateBookingServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        int id      = Integer.parseInt(request.getParameter("id"));
-        String name = request.getParameter("name");
+        int id       = Integer.parseInt(request.getParameter("id"));
+        String name  = request.getParameter("name");
         String email = request.getParameter("email");
         String phone = request.getParameter("phone");
-        int seats   = Integer.parseInt(request.getParameter("seats"));
+        int seats    = Integer.parseInt(request.getParameter("seats"));
 
         Booking booking = bookingDAO.getBookingById(id);
         if (booking != null) {
@@ -58,6 +58,7 @@ public class UpdateBookingServlet extends HttpServlet {
             bookingDAO.updateBooking(booking);
         }
 
-        response.sendRedirect("admin"); 
+        // After update, go back to admin bookings page
+        response.sendRedirect("admin");
     }
 }
